@@ -1,0 +1,30 @@
+# Model weights and release archives live outside git (see scripts/download_models.py).
+models/
+dist/
+*.tar.gz
+*.safetensors
+*.onnx
+
+# Python
+__pycache__/
+*.py[cod]
+.venv*/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets and local config
+.env*
+pipeline/jetson_nano/client.local.json
+
+# Firmware build output
+firmware/.pio/
+*.factory.bin
+
+# Runtime logs written by pipeline/jetson_nano/run_orin.sh
+pipeline/logs/
+
+# Editor / OS / tooling
+.DS_Store
+desktop.ini
+.tmp.driveupload/
+.chart-data*/

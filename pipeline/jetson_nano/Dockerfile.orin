@@ -1,0 +1,17 @@
+ARG BASE_IMAGE=nvcr.io/nvidia/l4t-pytorch:r35.2.1-pth2.0-py3
+FROM ${BASE_IMAGE}
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4 \
+    PIP_INDEX_URL=https://pypi.org/simple PIP_EXTRA_INDEX_URL=""
+COPY jetson_nano/requirements-orin.txt /tmp/requirements-orin.txt
+RUN python3 -m pip install --no-cache-dir --upgrade pip==24.3.1 setuptools wheel && \
+    python3 -m pip install --no-cache-dir --ignore-installed PyYAML -r /tmp/requirements-orin.txt && \
+    (python3 -c "import urllib.request; urllib.request.urlretrieve('https://nvidia.box.com/shared/static/zostg6agm00fb6t5uisw51qi6kpcuwzd.whl', '/tmp/onnxruntime_gpu-1.17.0-cp38-cp38-linux_aarch64.whl')" && \
+     python3 -m pip install --no-cache-dir /tmp/onnxruntime_gpu-1.17.0-cp38-cp38-linux_aarch64.whl numpy==1.24.4 && \
+     rm -f /tmp/onnxruntime_gpu-1.17.0-cp38-cp38-linux_aarch64.whl || \
+     python3 -m pip install --no-cache-dir onnxruntime==1.18.0 numpy==1.24.4)
+COPY server/__init__.py server/translation.py /app/server/
+COPY jetson_nano/*.py jetson_nano/client.example.json /app/jetson_nano/
+ENV HF_HOME=/app/models/huggingface HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+ENTRYPOINT ["python3", "-m"]
+CMD ["jetson_nano.doctor", "--require-fp16"]

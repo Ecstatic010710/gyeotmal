@@ -1,0 +1,15 @@
+{
+  "mode": "standalone",
+  "model_dir": "../models/nano_ocr",
+  "translation_model_dir": "../models/nano_translation",
+  "beam_size": 2,
+  "threads": 4,
+  "det_max_side": 960,
+  "max_blocks": 32,
+  "capture_interval_seconds": 1.5,
+  "camera_width": 1280,
+  "camera_height": 720,
+  "laptop_url": "http://192.168.0.10:8000",
+  "api_token": "REPLACE_WITH_SHARED_TOKEN",
+  "http_timeout_seconds": 90
+}
